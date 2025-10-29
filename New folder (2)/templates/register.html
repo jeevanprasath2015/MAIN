@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Register Class (Teacher Only)</h2>
+<form method="post" id="register-form">
+  <label>Class Name:</label><input type="text" name="class_name" required>
+  <label>Representative:</label><input type="text" name="representative">
+
+  <h3 style="margin-top:12px">Students</h3>
+  <table id="students-table" style="width:100%;border-collapse:collapse">
+    <thead style="text-align:left;color:var(--muted);font-size:13px">
+      <tr><th style="padding:6px">Roll No</th><th style="padding:6px">Username</th><th style="padding:6px">Password</th><th style="padding:6px">Phone</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px"><input type="text" name="student_roll" style="width:80px"></td>
+        <td style="padding:8px"><input type="text" name="student_username"></td>
+        <td style="padding:8px"><input type="password" name="student_password"></td>
+        <td style="padding:8px"><input type="text" name="student_phone"></td>
+        <td style="padding:8px"><button type="button" class="btn secondary" onclick="removeRow(this)">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:8px">
+    <button type="button" class="btn" onclick="addRow()">Add Student</button>
+  </div>
+
+  <div style="margin-top:12px">
+    <button class="btn" type="submit">Save Class</button>
+  </div>
+</form>
+
+<script>
+function addRow(){
+  const tbody = document.querySelector('#students-table tbody')
+  const tr = document.createElement('tr')
+  tr.innerHTML = '<td style="padding:8px"><input type="text" name="student_roll" style="width:80px"></td>'+
+                 '<td style="padding:8px"><input type="text" name="student_username"></td>'+
+                 '<td style="padding:8px"><input type="password" name="student_password"></td>'+
+                 '<td style="padding:8px"><input type="text" name="student_phone"></td>'+
+                 '<td style="padding:8px"><button type="button" class="btn secondary" onclick="removeRow(this)">Remove</button></td>'
+  tbody.appendChild(tr)
+}
+function removeRow(btn){
+  const tr = btn.closest('tr')
+  tr.parentNode.removeChild(tr)
+}
+
+// before submit, gather usernames into a hidden input 'students' for backward compatibility
+document.getElementById('register-form').addEventListener('submit', function(e){
+  // nothing special; server will read repeated fields
+})
+</script>
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:400px;}
+label{margin-top:10px;margin-bottom:5px;}
+</style>
